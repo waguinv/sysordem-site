@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0a1d17">
+  <!-- Sem Google Tag Manager nesta página: o visitante digita valores financeiros. -->
+  <meta name="description" content="Calculadora gratuita para conferir taxas, preço e caixa do seu negócio. Sem cadastro: os números não são enviados nem salvos.">
+  <link rel="canonical" href="https://www.sysordemsistemas.com.br/raio-x.html">
+  <meta property="og:title" content="Raio-X do Lucro | SysOrdem">
+  <meta property="og:description" content="Veja qual linha do seu mês conferir primeiro: taxas, preço ou caixa.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://www.sysordemsistemas.com.br/raio-x.html">
+  <meta property="og:locale" content="pt_BR">
+  <title>Raio-X do Lucro | SysOrdem</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="raio-x.css">
+  <script src="raio-x-config.js" defer></script>
+  <script src="raio-x-calc.js" defer></script>
+  <script src="raio-x.js" defer></script>
+</head>
+<body class="product-page rx-pagina">
+  <a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+  <header class="site-header product-header">
+    <div class="header-inner">
+      <a class="brand" href="/" aria-label="SysOrdem Soluções Digitais — início"><img src="assets/logo-escura.png" alt="SysOrdem Soluções Digitais"></a>
+      <nav class="product-nav" aria-label="Navegação principal">
+        <a href="/">Início</a><a href="/erp.html">SysOrdem ERP</a><a href="/adm-clinica.html">ADM Clínica</a><a href="/#contato">Fale conosco</a>
+      </nav>
+    </div>
+  </header>
+  <main id="conteudo" class="raiox">
+    <div class="rx-topo">
+      <div>
+        <h1>Raio-X do Lucro</h1>
+        <p>Mude um valor e veja para onde vai cada R$ 100 que você vende. Nada é enviado nem salvo.</p>
+      </div>
+      <div class="rx-acoes">
+        <button type="button" id="limpar" class="ouro">Usar meus números</button>
+        <button type="button" id="exemplo">Ver exemplo</button>
+        <p id="aviso">Você está vendo a loja-exemplo do vídeo.</p>
+      </div>
+    </div>
+    <section class="rx-painel" id="painel" aria-label="Resultado">
+      <dl class="rx-num">
+        <div><dt id="r-sobra">Sobra do mês</dt><dd id="n-sobra">R$ 0,00</dd></div>
+        <div><dt id="r-caixa">Caixa do mês</dt><dd id="n-caixa">R$ 0,00</dd></div>
+        <div><dt>Taxas em cada R$ 100</dt><dd id="n-taxas">R$ 0,00</dd></div>
+      </dl>
+      <div class="rx-rio">
+        <div class="rx-origem"><span>Vendas</span><b id="o-vendas"></b><span id="o-falta" class="mal"></span></div>
+        <div class="rx-tela"><canvas id="rio" aria-hidden="true"></canvas><i id="feixe" aria-hidden="true"></i></div>
+        <ul id="legenda"></ul>
+      </div>
+      <div class="rx-veredito"><p id="foco" role="status"></p><button type="button" id="virar" class="ouro" aria-pressed="false" hidden>Ver com a taxa da meta</button></div>
+    </section>
+    <div class="rx-grade">
+      <form id="form" autocomplete="off">
+        <div class="rx-abas" role="tablist" aria-label="Dados do negócio">
+          <button type="button" role="tab" id="aba-mes" aria-controls="p-mes">O mês</button>
+          <button type="button" role="tab" id="aba-preco" aria-controls="p-preco">Um produto</button>
+          <button type="button" role="tab" id="aba-caixa" aria-controls="p-caixa">O prazo</button>
+        </div>
+        <div role="tabpanel" id="p-mes" aria-labelledby="aba-mes"><div class="campos" data-grupo="mes"></div></div>
+        <div role="tabpanel" id="p-preco" aria-labelledby="aba-preco"><p class="dica">Escolha o que mais vende.</p><div class="campos" data-grupo="preco"></div></div>
+        <div role="tabpanel" id="p-caixa" aria-labelledby="aba-caixa"><p class="dica">O lucro só vira caixa quando o dinheiro chega.</p><div class="campos" data-grupo="caixa"></div></div>
+        <button type="button" id="proximo">Próximo: um produto</button>
+      </form>
+      <div class="rx-cartoes" id="cartoes">
+        <article id="c-taxas"><h2>Taxas</h2><div class="vis" id="v-taxas"></div><p id="t-taxas"></p>
+          <label class="desliza">Simule a taxa que você quer pagar <output></output><input type="range" data-campo="metaTaxa" min="0" max="20" step="0.1"></label></article>
+        <article id="c-preco"><h2>Preço</h2><div class="vis" id="v-preco"></div><p id="t-preco"></p>
+          <label class="desliza">Simule a margem desejada <output></output><input type="range" data-campo="precoMargem" min="0" max="80" step="0.5"></label></article>
+        <article id="c-caixa"><h2>Caixa</h2><div class="vis" id="v-caixa"></div><p id="t-caixa"></p>
+          <label class="desliza">Simule quanto você recebe depois <output></output><input type="range" data-campo="receberDepois" min="0" max="100" step="10"></label></article>
+      </div>
+    </div>
+    <div class="rx-fim">
+      <div class="acoes"><button type="button" id="imprimir">Imprimir ou salvar em PDF</button><span id="links" class="acoes"></span></div>
+      <p>Estimativa educativa. Confira os números e fale com seu contador sobre impostos. Uma ferramenta do Lucro Assistido, oferecida pela SysOrdem.</p>
+    </div>
+    <div class="rx-mini" id="mini" aria-hidden="true"><span>Sobra <b id="m-sobra"></b></span><span>Caixa <b id="m-caixa"></b></span></div>
+  </main>
+  <footer class="site-footer"><div class="container footer-bottom"><span>© 2026 SysOrdem Soluções Digitais</span><a href="/privacidade.html">Aviso de privacidade</a></div></footer>
+</body>
+</html>
