@@ -1,5 +1,10 @@
 (function () {
   "use strict";
+  /* O mapa saiu da página inicial: links antigos (/#mapa) vão para a página nova. */
+  if (window.location.hash === "#mapa" && !document.getElementById("mapa")) {
+    window.location.replace("/mapa-da-rotina.html");
+    return;
+  }
 
   var config = window.SYSORDEM_CONFIG || {};
   function pushAnalyticsEvent(eventName, parameters) {
@@ -19,6 +24,19 @@
       return;
     }
 
+    var whatsappLink = event.target.closest("[data-whatsapp-cta]");
+    if (whatsappLink) {
+      pushAnalyticsEvent("whatsapp_click", {
+        page: window.location.pathname,
+        button: whatsappLink.textContent.trim() || whatsappLink.getAttribute("aria-label")
+      });
+      return;
+    }
+    var materialLink = event.target.closest("[data-track-material]");
+    if (materialLink) {
+      pushAnalyticsEvent("material_download", { material: materialLink.getAttribute("data-track-material") });
+      return;
+    }
     var accessLink = event.target.closest("[data-track-access]");
     if (accessLink) {
       pushAnalyticsEvent("portal_access", {
@@ -159,7 +177,7 @@
           contactStatus.textContent = "Mensagem enviada. A equipe SysOrdem poderá retornar pelo canal informado.";
           pushAnalyticsEvent("generate_lead", { method: "contact_form", form_id: "contact-form" });
         } catch (_) {
-          contactStatus.textContent = "Não foi possível enviar agora. Tente novamente mais tarde.";
+          contactStatus.textContent = "Não foi possível enviar agora. Chame no WhatsApp ou tente mais tarde.";
           contactStatus.dataset.error = "true";
         } finally {
           button.disabled = false;
@@ -195,4 +213,14 @@
     link.target = "_blank";
     link.rel = "noopener";
   });
+})();
+
+/* Esconde o botão flutuante quando um formulário está na tela, para não cobrir os campos. */
+(function () {
+  var botao = document.querySelector(".zap-flutuante");
+  var formularios = document.querySelectorAll("#contact-form, #routine-form");
+  if (!botao || !formularios.length || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (entradas) {
+    botao.classList.toggle("is-hidden", entradas[0].isIntersecting);
+  }).observe(formularios[0]);
 })();

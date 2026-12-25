@@ -178,8 +178,8 @@ img { max-width: 100%; display: block; }
 .map-preview-footer span:last-child { color: var(--mint); font-size: 14px; }
 .map-tool-section { padding-block: 100px; background: #082f29; color: #fff; }
 .map-tool-heading { display: grid; grid-template-columns: 1fr .58fr; align-items: end; gap: 50px; margin-bottom: 35px; }
-.map-tool-heading h2 { margin: 16px 0 0; font-size: clamp(35px, 4.5vw, 56px); font-weight: 610; letter-spacing: -.06em; line-height: 1.03; }
-.map-tool-heading h2 em { color: var(--mint); font-style: normal; }
+.map-tool-heading h1 { margin: 16px 0 0; font-size: clamp(35px, 4.5vw, 56px); font-weight: 610; letter-spacing: -.06em; line-height: 1.03; }
+.map-tool-heading h1 em { color: var(--mint); font-style: normal; }
 .map-tool-heading > p { margin: 0 0 5px; color: #b2c8c0; font-size: 13px; }
 .map-tool-grid { display: grid; grid-template-columns: 1.4fr .6fr; gap: 18px; }
 .routine-form, .map-tool-aside { padding: clamp(22px, 3vw, 36px); border-radius: 11px; }
@@ -479,7 +479,7 @@ img { max-width: 100%; display: block; }
   .solution-row:hover { padding-inline: 7px; }.solution-foot { align-items: flex-start; font-size: 10px; }
   .process-section { padding-block: 76px; }.process-inner { grid-template-columns: 1fr; gap: 39px; }.process-copy h2 { font-size: 47px; }
   .resource-grid { grid-template-columns: 1fr; gap: 38px; }.resource-copy h2 { font-size: 39px; }.map-preview { min-height: 390px; }
-  .map-tool-section { padding-block: 77px; }.map-tool-heading { grid-template-columns: 1fr; gap: 15px; }.map-tool-heading h2 { font-size: 39px; }.map-tool-heading > p { max-width: 500px; }
+  .map-tool-section { padding-block: 77px; }.map-tool-heading { grid-template-columns: 1fr; gap: 15px; }.map-tool-heading h1 { font-size: 39px; }.map-tool-heading > p { max-width: 500px; }
   .map-tool-grid { grid-template-columns: 1fr; }.routine-form, .map-tool-aside { padding: 22px; }.map-tool-aside { min-height: 340px; }
   .aside-graphic { height: 135px; }.result-grid { grid-template-columns: 1fr 1fr; }.result-top { align-items: flex-start; flex-direction: column; }
   .about-grid { grid-template-columns: 1fr; gap: 38px; }.about-brand-panel { min-height: 340px; }.about-copy h2 { font-size: 39px; }
@@ -702,3 +702,30 @@ img { max-width: 100%; display: block; }
   .button-wide { padding-left: 18px; }
   .result-top { gap: 12px; }
 }
+
+/* Material gratuito, WhatsApp flutuante e menu único (dez/2026) */
+.main-nav { font-size: 13px; }
+.main-nav > a[aria-current="page"] { color: #078a70; }
+.material-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
+.material-card { display: flex; flex-direction: column; }
+.material-card p { font-size: 15px; }
+.material-link { margin-top: auto; padding-top: 20px; color: #08765f; font-size: 15px; font-weight: 800; }
+.material-link:hover { text-decoration: underline; text-underline-offset: 3px; }
+.portal-grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.solution-row > p { font-size: 14px; }
+.solution-row > p strong { color: var(--ink); }
+.contact-zap { margin-top: 24px; }
+.footer-column > a, .footer-contact p, .footer-brand p { font-size: 13px; }
+.footer-column > span { font-size: 10px; }
+.zap-flutuante { position: fixed; z-index: 45; right: 18px; bottom: 18px; min-height: 52px; padding: 0 20px 0 16px; display: inline-flex; align-items: center; gap: 9px; border-radius: 999px; background: var(--forest); color: var(--mint); border: 1px solid rgba(92, 229, 195, .5); font-size: 15px; font-weight: 800; box-shadow: 0 10px 28px rgba(3, 39, 31, .35); }
+.zap-flutuante .icon { width: 21px; height: 21px; }
+.zap-flutuante:focus-visible { outline: 3px solid #ffb879; outline-offset: 3px; }
+@media (max-width: 1080px) and (min-width: 861px) { .main-nav { gap: 13px; font-size: 12px; } }
+@media (max-width: 760px) {
+  .material-grid, .portal-grid-2 { grid-template-columns: 1fr; }
+  .main-nav > a:not(.button) { font-size: 15px; }
+  .site-footer { padding-bottom: 78px; }
+}
+@media print { .zap-flutuante { display: none !important; } }
+.resource-section .section-intro { margin-top: 14px; }
+.zap-flutuante.is-hidden { visibility: hidden; }

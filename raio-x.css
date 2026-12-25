@@ -1,10 +1,5 @@
 /* Raio-X do Lucro: verde-floresta, papel e ouro. Verde é sobra, terracota é perda. */
 .rx-pagina{background:#0a1d17;color:#ece6d6}
-.rx-pagina .site-header{background:#0a1d17;border-bottom:1px solid #1d3d32;backdrop-filter:none}
-.rx-pagina .product-nav{color:#cfd8cf;font-size:14px;font-weight:600}
-.rx-pagina .product-nav a:hover{color:#e9b949}
-.rx-pagina .brand{border-radius:8px}
-.rx-pagina .brand img{object-fit:cover}
 .rx-pagina .site-footer{background:#071511}
 .rx-pagina .footer-bottom{font-size:13px;color:#a9b8ae}
 .raiox{--f:#0e2a21;--f2:#12362a;--f3:#0a1d17;--lin:#2a4e42;--p:#fffdf7;--m:#a9b8ae;--g:#e9b949;--v:#5fcf9f;--r:#e7915f;max-width:1240px;margin:auto;padding:0 max(20px,3vw) 48px;font-size:16px;line-height:1.5;font-variant-numeric:tabular-nums}
